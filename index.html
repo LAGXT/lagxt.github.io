@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LAGXT Virtual Studio — Indie Games &amp; Self-Hosted Tools</title>
+  <meta name="description" content="Official release hub for LAGXT Virtual Studio: BACK TO ZERO, Gerçekçi Sürüş, IssizBot, and LagOS.">
+  <meta name="theme-color" content="#0b0d10">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+            <path d="M8 16V8l8 8V8"></path>
+          </svg>
+        </span>
+        <span>LAGXT</span>
+        <span class="brand-sub">Virtual Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="#projects">Releases</a>
+        <a class="nav-link" href="#support">Support</a>
+        <a class="nav-link" href="./privacy/">Privacy</a>
+        <a class="nav-link" href="./terms/">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="studio-title">
+      <div class="hero-copy">
+        <span class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>Level 0 Dispatch</span>
+        </span>
+        <h1 id="studio-title">Indie horror builds, driving physics, and studio automation.</h1>
+        <p class="hero-lead">
+          Official download hub for LAGXT Virtual Studio projects. Grab playable Windows and Linux builds directly from GitHub Releases or itch.io, inspect active repositories, and follow ongoing devlogs.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" id="hero-primary-cta" href="https://github.com/LAGXT/back-to-zero-yayin/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12"></path>
+              <path d="m7 11 5 5 5-5"></path>
+              <path d="M5 21h14"></path>
+            </svg>
+            <span>Download BACK TO ZERO</span>
+          </a>
+          <a class="btn" href="https://github.com/LAGXT" target="_blank" rel="noopener noreferrer">
+            <span>GitHub Profile</span>
+          </a>
+        </div>
+      </div>
+
+      <aside class="hero-panel" aria-label="Studio release status">
+        <div class="panel-header">
+          <span>Release Index</span>
+          <span class="panel-live">
+            <span class="panel-live-dot" aria-hidden="true"></span>
+            <span>Online</span>
+          </span>
+        </div>
+        <dl class="telemetry-list">
+          <div class="telemetry-row">
+            <dt>Studio</dt>
+            <dd>LAGXT Virtual Studio</dd>
+          </div>
+          <div class="telemetry-row">
+            <dt>Flagship Build</dt>
+            <dd id="telemetry-flagship">BACK TO ZERO v0.1.0</dd>
+          </div>
+          <div class="telemetry-row">
+            <dt>Active Projects</dt>
+            <dd id="telemetry-count">4 tracked</dd>
+          </div>
+          <div class="telemetry-row">
+            <dt>Last Sync (UTC)</dt>
+            <dd id="telemetry-updated">2026-12-16</dd>
+          </div>
+        </dl>
+      </aside>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-heading">
+      <div class="section-head">
+        <h2 class="section-title" id="projects-heading">Projects &amp; Builds</h2>
+        <p class="section-note">Synced from studio release metadata</p>
+      </div>
+
+      <div id="projects-grid" class="projects-grid" aria-live="polite">
+        <div class="skeleton-card" aria-hidden="true"></div>
+        <div class="skeleton-card" aria-hidden="true"></div>
+      </div>
+
+      <noscript>
+        <div class="projects-grid" style="margin-top: 1rem;">
+          <article class="project-card project-card--featured">
+            <div>
+              <div class="card-category">Co-op Survival Horror</div>
+              <h3 class="card-title">BACK TO ZERO (v0.1.0)</h3>
+              <p class="card-desc">1-4 player co-op Backrooms survival horror built in Godot 4.7 for Windows and Linux.</p>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn--primary" href="https://github.com/LAGXT/back-to-zero-yayin/releases/tag/v0.1.0">GitHub Release</a>
+              <a class="btn" href="https://lagxt.itch.io/back-to-zero">itch.io</a>
+            </div>
+          </article>
+          <article class="project-card">
+            <div>
+              <div class="card-category">Vehicle Physics Sandbox</div>
+              <h3 class="card-title">Gerçekçi Sürüş (v0.4.2)</h3>
+              <p class="card-desc">Realistic vehicle dynamics and driving sandbox built in Godot 4.</p>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn--primary" href="https://github.com/LAGXT/gercekci-surus-yayin/releases/tag/v0.4.2">GitHub Release</a>
+              <a class="btn" href="https://github.com/LAGXT/GercekciSurus">Source Repo</a>
+            </div>
+          </article>
+          <article class="project-card">
+            <div>
+              <div class="card-category">Discord Automation</div>
+              <h3 class="card-title">IssizBot (v1.0.0)</h3>
+              <p class="card-desc">Autonomous multi-server Discord community bot by LAGXT.</p>
+            </div>
+            <div class="card-actions">
+              <a class="btn" href="https://github.com/LAGXT/IssizBot">GitHub Repo</a>
+            </div>
+          </article>
+          <article class="project-card">
+            <div>
+              <div class="card-category">Linux Workstation &amp; Tooling</div>
+              <h3 class="card-title">LagOS</h3>
+              <p class="card-desc">Arch Linux personal workspace, Hyprland desktop, and automation tooling.</p>
+            </div>
+            <div class="card-actions">
+              <a class="btn" href="https://github.com/LAGXT">GitHub Org</a>
+            </div>
+          </article>
+        </div>
+      </noscript>
+    </section>
+
+    <section class="section" id="support" aria-labelledby="support-heading">
+      <div class="section-head">
+        <h2 class="section-title" id="support-heading">Support Development</h2>
+        <p class="section-note">Direct creator channels</p>
+      </div>
+      <div id="support-grid" class="support-grid"></div>
+      <noscript>
+        <div class="support-grid" style="margin-top: 1rem;">
+          <a class="support-card" href="https://lagxt.itch.io">
+            <div class="support-meta">
+              <h3 class="support-title">itch.io</h3>
+              <p class="support-desc">Download builds and support directly through Payoneer-enabled payouts.</p>
+            </div>
+          </a>
+          <a class="support-card" href="https://www.patreon.com/lagxt">
+            <div class="support-meta">
+              <h3 class="support-title">Patreon</h3>
+              <p class="support-desc">Follow ongoing Godot builds and early test clips.</p>
+            </div>
+          </a>
+        </div>
+      </noscript>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <span>LAGXT Virtual Studio &middot; Static Release Hub</span>
+      <div class="footer-links">
+        <a href="https://github.com/LAGXT" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="./privacy/">Privacy Policy</a>
+        <a href="./terms/">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const projectsGrid = document.getElementById("projects-grid");
+      const supportGrid = document.getElementById("support-grid");
+      const flagshipEl = document.getElementById("telemetry-flagship");
+      const countEl = document.getElementById("telemetry-count");
+      const updatedEl = document.getElementById("telemetry-updated");
+      const heroCtaEl = document.getElementById("hero-primary-cta");
+
+      function createSvgIcon(paths) {
+        const svgNS = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(svgNS, "svg");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("fill", "none");
+        svg.setAttribute("stroke", "currentColor");
+        svg.setAttribute("stroke-width", "1.75");
+        svg.setAttribute("stroke-linecap", "round");
+        svg.setAttribute("stroke-linejoin", "round");
+        svg.setAttribute("aria-hidden", "true");
+        paths.forEach(function (d) {
+          const path = document.createElementNS(svgNS, "path");
+          path.setAttribute("d", d);
+          svg.appendChild(path);
+        });
+        return svg;
+      }
+
+      function createActionLink(label, href, primary) {
+        const link = document.createElement("a");
+        link.className = primary ? "btn btn--primary" : "btn";
+        link.href = href;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        const icon = primary
+          ? createSvgIcon(["M12 3v12", "m7 11 5 5 5-5", "M5 21h14"])
+          : createSvgIcon(["M7 17 17 7", "M8 7h9v9"]);
+        const span = document.createElement("span");
+        span.textContent = label;
+        link.appendChild(icon);
+        link.appendChild(span);
+        return link;
+      }
+
+      function renderProjectCard(project) {
+        const card = document.createElement("article");
+        card.className = project.featured
+          ? "project-card project-card--featured"
+          : "project-card";
+        card.setAttribute("data-project-card", project.id);
+
+        const body = document.createElement("div");
+        body.className = "card-body";
+
+        const top = document.createElement("div");
+        top.className = "card-top";
+
+        const titleWrap = document.createElement("div");
+        const cat = document.createElement("div");
+        cat.className = "card-category";
+        cat.textContent = project.category || "Project";
+
+        const title = document.createElement("h3");
+        title.className = "card-title";
+        title.textContent = project.name;
+
+        titleWrap.appendChild(cat);
+        titleWrap.appendChild(title);
+
+        const version = document.createElement("span");
+        version.className = "version-pill";
+        const verText = project.latest_version || "active";
+        version.textContent = /^[0-9]/.test(verText) ? "v" + verText : verText;
+
+        top.appendChild(titleWrap);
+        top.appendChild(version);
+
+        const desc = document.createElement("p");
+        desc.className = "card-desc";
+        desc.textContent = project.description || "";
+
+        const badges = document.createElement("div");
+        badges.className = "badges-row";
+
+        if (project.status) {
+          const statusBadge = document.createElement("span");
+          statusBadge.className = "badge badge--status";
+          statusBadge.textContent = project.status;
+          badges.appendChild(statusBadge);
+        }
+
+        if (project.engine) {
+          const engineBadge = document.createElement("span");
+          engineBadge.className = "badge";
+          engineBadge.textContent = project.engine;
+          badges.appendChild(engineBadge);
+        }
+
+        (project.platforms || []).forEach(function (platform) {
+          const platBadge = document.createElement("span");
+          platBadge.className = "badge";
+          platBadge.textContent = platform;
+          badges.appendChild(platBadge);
+        });
+
+        body.appendChild(top);
+        body.appendChild(desc);
+        body.appendChild(badges);
+
+        const actions = document.createElement("div");
+        actions.className = "card-actions";
+
+        if (project.release_url) {
+          const hasBinaryRelease = project.release_url.indexOf("/releases/") !== -1;
+          actions.appendChild(
+            createActionLink(
+              hasBinaryRelease ? "Download Release" : "Open Project",
+              project.release_url,
+              Boolean(project.featured || hasBinaryRelease)
+            )
+          );
+        }
+
+        if (project.itch_url) {
+          actions.appendChild(createActionLink("itch.io", project.itch_url, false));
+        }
+
+        if (project.repo_url && project.repo_url !== project.release_url) {
+          actions.appendChild(createActionLink("Repository", project.repo_url, false));
+        }
+
+        card.appendChild(body);
+        card.appendChild(actions);
+        return card;
+      }
+
+      function renderSupportCard(key, entry) {
+        const card = document.createElement("a");
+        card.className = "support-card";
+        card.href = entry.url;
+        card.target = "_blank";
+        card.rel = "noopener noreferrer";
+        card.setAttribute("data-support-link", key);
+
+        const meta = document.createElement("div");
+        meta.className = "support-meta";
+
+        const title = document.createElement("h3");
+        title.className = "support-title";
+        title.textContent = entry.label;
+
+        const desc = document.createElement("p");
+        desc.className = "support-desc";
+        desc.textContent = entry.description || "";
+
+        meta.appendChild(title);
+        meta.appendChild(desc);
+
+        const arrow = document.createElement("span");
+        arrow.className = "support-arrow";
+        arrow.setAttribute("aria-hidden", "true");
+        arrow.appendChild(createSvgIcon(["M7 17 17 7", "M8 7h9v9"]));
+
+        card.appendChild(meta);
+        card.appendChild(arrow);
+        return card;
+      }
+
+      function renderError(message) {
+        const banner = document.createElement("div");
+        banner.className = "status-banner status-banner--error";
+        banner.textContent = message;
+        projectsGrid.replaceChildren(banner);
+      }
+
+      fetch("./projects.json", { cache: "no-cache" })
+        .then(function (response) {
+          if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+          }
+          return response.json();
+        })
+        .then(function (data) {
+          const projects = Array.isArray(data.projects) ? data.projects : [];
+          if (projects.length === 0) {
+            renderError("No projects listed yet in studio metadata.");
+            return;
+          }
+
+          const cards = projects.map(renderProjectCard);
+          projectsGrid.replaceChildren.apply(projectsGrid, cards);
+
+          const featured =
+            projects.find(function (p) { return p.featured; }) || projects[0];
+          if (featured && flagshipEl) {
+            const ver = featured.latest_version ? " v" + featured.latest_version : "";
+            flagshipEl.textContent = featured.name + ver;
+            if (heroCtaEl && featured.release_url) {
+              heroCtaEl.href = featured.release_url;
+            }
+          }
+          if (countEl) {
+            countEl.textContent = projects.length + " tracked";
+          }
+          if (updatedEl && data.updated_at) {
+            updatedEl.textContent = String(data.updated_at).slice(0, 10);
+          }
+
+          const support = data.support || {};
+          const supportNodes = [];
+          Object.keys(support).forEach(function (key) {
+            const entry = support[key];
+            if (entry && entry.enabled === true && entry.url) {
+              supportNodes.push(renderSupportCard(key, entry));
+            }
+          });
+          supportGrid.replaceChildren.apply(supportGrid, supportNodes);
+        })
+        .catch(function (err) {
+          renderError("Unable to load release metadata (" + err.message + ").");
+        });
+    })();
+  </script>
+</body>
+</html>
