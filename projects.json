@@ -5,73 +5,101 @@
     "github_org_url": "https://github.com/LAGXT",
     "showcase_url": "https://lagxt.github.io"
   },
-  "updated_at": "2026-12-16T03:55:00+00:00",
+  "updated_at": "2026-12-17T14:30:00+03:00",
   "projects": [
     {
       "id": "back-to-zero",
       "name": "BACK TO ZERO",
+      "kind": "game",
       "category": "Co-op Survival Horror",
       "status": "Playable Release",
       "engine": "Godot 4.7 (Forward+)",
       "platforms": ["Windows", "Linux"],
-      "description": "1-4 player co-op Backrooms survival horror built in Godot 4.7. Scavenge almond water, manage your flashlight battery, solve Level 0 circuit puzzles, and escape together.",
+      "description": "1–4 player co-op Backrooms survival horror built solo in Godot 4.7. Explore a procedurally generated 5-wing Level 0 maze, manage your flashlight, sanity ECG monitor, and 4-slot physical inventory, hide inside lockers, and evade the Shadow Hunter.",
       "latest_version": "0.1.0",
+      "github_release_repo": "LAGXT/back-to-zero-yayin",
       "release_url": "https://github.com/LAGXT/back-to-zero-yayin/releases/tag/v0.1.0",
       "repo_url": "https://github.com/LAGXT/back-to-zero-yayin",
       "itch_url": null,
+      "cover_image": "./assets/back-to-zero-cover.jpg",
+      "downloads": [
+        {
+          "label": "Windows (.zip)",
+          "size": "169 MB",
+          "url": "https://github.com/LAGXT/back-to-zero-yayin/releases/download/v0.1.0/BACK-TO-ZERO-v0.1.0-Windows.zip"
+        },
+        {
+          "label": "Linux (.tar.gz)",
+          "size": "162 MB",
+          "url": "https://github.com/LAGXT/back-to-zero-yayin/releases/download/v0.1.0/BACK-TO-ZERO-v0.1.0-Linux.tar.gz"
+        }
+      ],
       "featured": true,
-      "updated_at": "2026-12-15T00:00:00+00:00"
+      "updated_at": "2026-12-14T18:40:47+00:00"
     },
     {
       "id": "gercekci-surus",
       "name": "Gerçekçi Sürüş",
+      "kind": "game",
       "category": "Vehicle Physics Sandbox",
       "status": "Active Builds",
-      "engine": "Godot 4.7",
-      "platforms": ["Windows", "Linux"],
-      "description": "Realistic vehicle dynamics and driving sandbox built in Godot 4. Features tuned suspension geometry, manual gearbox telemetry, and auto-updating launcher builds.",
+      "engine": "Godot 4.7 (Forward+)",
+      "platforms": ["Windows"],
+      "description": "Realistic vehicle dynamics and driving sandbox built in Godot 4.7. Features tuned suspension geometry, manual gearbox telemetry, custom cabin geometry, and an auto-updating launcher.",
       "latest_version": "0.4.2",
+      "github_release_repo": "LAGXT/gercekci-surus-yayin",
       "release_url": "https://github.com/LAGXT/gercekci-surus-yayin/releases/tag/v0.4.2",
-      "repo_url": "https://github.com/LAGXT/GercekciSurus",
+      "repo_url": "https://github.com/LAGXT/gercekci-surus-yayin",
       "itch_url": null,
+      "downloads": [
+        {
+          "label": "Windows (.exe)",
+          "size": "104 MB",
+          "url": "https://github.com/LAGXT/gercekci-surus-yayin/releases/download/v0.4.2/GercekciSurus.exe"
+        }
+      ],
       "featured": false,
-      "updated_at": "2026-11-20T00:00:00+00:00"
+      "updated_at": "2026-11-19T18:36:13+00:00"
     },
     {
       "id": "issizbot",
       "name": "IssizBot",
+      "kind": "tool",
       "category": "Discord Automation",
       "status": "Live Production",
       "engine": "Node.js 24 / Discord.js",
-      "platforms": ["Discord", "Linux"],
-      "description": "Autonomous multi-server Discord community bot with 60 global slash commands, one-command /setup provisioning, anti-flood chat guards, audit logs, and a 3-step ticket system.",
+      "platforms": ["Discord"],
+      "description": "Autonomous multi-server Discord community bot with global slash commands, one-command /setup provisioning, anti-flood chat guards, economy & side-job mastery perks, audit logs, and a 3-step ticket system.",
       "latest_version": "1.0.0",
-      "release_url": "https://github.com/LAGXT/IssizBot",
-      "repo_url": "https://github.com/LAGXT/IssizBot",
+      "release_url": null,
+      "repo_url": null,
       "itch_url": null,
+      "visibility_note": "Private repo · Live on Discord",
       "featured": false,
-      "updated_at": "2026-12-10T00:00:00+00:00"
+      "updated_at": "2026-12-17T00:00:00+00:00"
     },
     {
       "id": "lagos",
       "name": "LagOS",
+      "kind": "tool",
       "category": "Linux Workstation & Tooling",
       "status": "Daily Driver",
-      "engine": "Arch Linux / Hyprland",
-      "platforms": ["Arch Linux", "Hyprland"],
-      "description": "Arch Linux workstation environment, Hyprland desktop configuration, and autonomous headless capture and publishing tooling behind LAGXT devlogs.",
+      "engine": "Arch Linux / niri & Hyprland",
+      "platforms": ["Linux", "Quickshell"],
+      "description": "Arch Linux workstation environment, Wayland compositor configuration, and the autonomous headless Godot capture and devlog studio behind LAGXT updates.",
       "latest_version": "rolling",
-      "release_url": "https://github.com/LAGXT",
-      "repo_url": "https://github.com/LAGXT/LagOS",
+      "release_url": null,
+      "repo_url": null,
       "itch_url": null,
+      "visibility_note": "Private workspace",
       "featured": false,
-      "updated_at": "2026-12-15T00:00:00+00:00"
+      "updated_at": "2026-12-17T00:00:00+00:00"
     }
   ],
   "support": {
     "github": {
-      "label": "GitHub",
-      "description": "Follow releases, star repositories, and track ongoing devlogs and source updates.",
+      "label": "GitHub (@LAGXT)",
+      "description": "Follow releases, inspect public mirrors (including BACK TO ZERO & Gerçekçi Sürüş), and track ongoing devlogs.",
       "url": "https://github.com/LAGXT",
       "enabled": true
     },

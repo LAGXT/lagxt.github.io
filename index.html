@@ -13,9 +13,9 @@
     <div class="shell topbar-inner">
       <a class="brand" href="./">
         <span class="brand-mark" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="3" width="18" height="18" rx="3"></rect>
-            <path d="M8 16V8l8 8V8"></path>
+            <path d="M8.5 7.5v9h7"></path>
           </svg>
         </span>
         <span>LAGXT</span>
@@ -39,7 +39,7 @@
         </span>
         <h1 id="studio-title">Indie horror builds, driving physics, and studio automation.</h1>
         <p class="hero-lead">
-          Official download hub for LAGXT Virtual Studio projects. Grab playable Windows and Linux builds directly from GitHub Releases or itch.io, inspect active repositories, and follow ongoing devlogs.
+          Official download hub for LAGXT Virtual Studio. Grab playable Windows and Linux builds directly from GitHub Releases, verify exact build versions, and follow ongoing devlogs.
         </p>
         <div class="hero-actions">
           <a class="btn btn--primary" id="hero-primary-cta" href="https://github.com/LAGXT/back-to-zero-yayin/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer">
@@ -48,7 +48,7 @@
               <path d="m7 11 5 5 5-5"></path>
               <path d="M5 21h14"></path>
             </svg>
-            <span>Download BACK TO ZERO</span>
+            <span id="hero-primary-label">Download BACK TO ZERO v0.1.0</span>
           </a>
           <a class="btn" href="https://github.com/LAGXT" target="_blank" rel="noopener noreferrer">
             <span>GitHub Profile</span>
@@ -61,25 +61,32 @@
           <span>Release Index</span>
           <span class="panel-live">
             <span class="panel-live-dot" aria-hidden="true"></span>
-            <span>Online</span>
+            <span id="panel-sync-label">Live Versions</span>
           </span>
         </div>
-        <dl class="telemetry-list">
+        <div class="hero-preview">
+          <img src="./assets/back-to-zero-cover.jpg" alt="BACK TO ZERO Level 0 in-game screenshot" loading="eager">
+          <div class="hero-preview-caption">
+            <span>BACK TO ZERO</span>
+            <span>In-Game · Godot 4.7</span>
+          </div>
+        </div>
+        <dl class="telemetry-list" id="telemetry-versions">
           <div class="telemetry-row">
-            <dt>Studio</dt>
-            <dd>LAGXT Virtual Studio</dd>
+            <dt>BACK TO ZERO</dt>
+            <dd class="telemetry-ver" id="telemetry-ver-back-to-zero">v0.1.0</dd>
           </div>
           <div class="telemetry-row">
-            <dt>Flagship Build</dt>
-            <dd id="telemetry-flagship">BACK TO ZERO v0.1.0</dd>
+            <dt>Gerçekçi Sürüş</dt>
+            <dd class="telemetry-ver" id="telemetry-ver-gercekci-surus">v0.4.2</dd>
           </div>
           <div class="telemetry-row">
-            <dt>Active Projects</dt>
-            <dd id="telemetry-count">4 tracked</dd>
+            <dt>IssizBot</dt>
+            <dd id="telemetry-ver-issizbot">v1.0.0</dd>
           </div>
           <div class="telemetry-row">
-            <dt>Last Sync (UTC)</dt>
-            <dd id="telemetry-updated">2026-12-16</dd>
+            <dt>LagOS</dt>
+            <dd id="telemetry-ver-lagos">rolling</dd>
           </div>
         </dl>
       </aside>
@@ -88,7 +95,14 @@
     <section class="section" id="projects" aria-labelledby="projects-heading">
       <div class="section-head">
         <h2 class="section-title" id="projects-heading">Projects &amp; Builds</h2>
-        <p class="section-note">Synced from studio release metadata</p>
+        <div class="section-controls">
+          <div class="filter-bar" role="group" aria-label="Filter projects">
+            <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-pill" data-filter="game" aria-pressed="false">Games</button>
+            <button type="button" class="filter-pill" data-filter="tool" aria-pressed="false">Tools</button>
+          </div>
+          <p class="section-note" id="section-sync-note">Synced · 2026-12-17</p>
+        </div>
       </div>
 
       <div id="projects-grid" class="projects-grid" aria-live="polite">
@@ -116,7 +130,6 @@
             </div>
             <div class="card-actions">
               <a class="btn btn--primary" href="https://github.com/LAGXT/gercekci-surus-yayin/releases/tag/v0.4.2">GitHub Release</a>
-              <a class="btn" href="https://github.com/LAGXT/GercekciSurus">Source Repo</a>
             </div>
           </article>
           <article class="project-card">
@@ -126,17 +139,17 @@
               <p class="card-desc">Autonomous multi-server Discord community bot by LAGXT.</p>
             </div>
             <div class="card-actions">
-              <a class="btn" href="https://github.com/LAGXT/IssizBot">GitHub Repo</a>
+              <span class="btn btn--muted">Private repo · Live on Discord</span>
             </div>
           </article>
           <article class="project-card">
             <div>
               <div class="card-category">Linux Workstation &amp; Tooling</div>
               <h3 class="card-title">LagOS</h3>
-              <p class="card-desc">Arch Linux personal workspace, Hyprland desktop, and automation tooling.</p>
+              <p class="card-desc">Arch Linux personal workspace, niri &amp; Hyprland desktop, and automation tooling.</p>
             </div>
             <div class="card-actions">
-              <a class="btn" href="https://github.com/LAGXT">GitHub Org</a>
+              <span class="btn btn--muted">Private workspace</span>
             </div>
           </article>
         </div>
@@ -177,10 +190,25 @@
     (function () {
       const projectsGrid = document.getElementById("projects-grid");
       const supportGrid = document.getElementById("support-grid");
-      const flagshipEl = document.getElementById("telemetry-flagship");
-      const countEl = document.getElementById("telemetry-count");
-      const updatedEl = document.getElementById("telemetry-updated");
       const heroCtaEl = document.getElementById("hero-primary-cta");
+      const heroLabelEl = document.getElementById("hero-primary-label");
+      const syncNoteEl = document.getElementById("section-sync-note");
+      const panelSyncEl = document.getElementById("panel-sync-label");
+      const filterButtons = Array.prototype.slice.call(document.querySelectorAll(".filter-pill"));
+      let allProjects = [];
+      let activeFilter = "all";
+
+      function formatVersion(raw) {
+        const text = String(raw || "active").trim();
+        return /^[0-9]/.test(text) ? "v" + text : text;
+      }
+
+      function formatShortDate(iso) {
+        if (!iso) return "";
+        const d = new Date(iso);
+        if (isNaN(d.getTime())) return String(iso).slice(0, 10);
+        return d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+      }
 
       function createSvgIcon(paths) {
         const svgNS = "http://www.w3.org/2000/svg";
@@ -241,13 +269,26 @@
         titleWrap.appendChild(cat);
         titleWrap.appendChild(title);
 
+        const versionStack = document.createElement("div");
+        versionStack.className = "version-stack";
+
         const version = document.createElement("span");
-        version.className = "version-pill";
-        const verText = project.latest_version || "active";
-        version.textContent = /^[0-9]/.test(verText) ? "v" + verText : verText;
+        version.className = project.kind === "game"
+          ? "version-pill version-pill--accent"
+          : "version-pill";
+        version.setAttribute("data-version-badge", project.id);
+        version.textContent = formatVersion(project.latest_version);
+        versionStack.appendChild(version);
+
+        if (project.updated_at) {
+          const dateEl = document.createElement("span");
+          dateEl.className = "release-date";
+          dateEl.textContent = formatShortDate(project.updated_at);
+          versionStack.appendChild(dateEl);
+        }
 
         top.appendChild(titleWrap);
-        top.appendChild(version);
+        top.appendChild(versionStack);
 
         const desc = document.createElement("p");
         desc.className = "card-desc";
@@ -281,6 +322,30 @@
         body.appendChild(desc);
         body.appendChild(badges);
 
+        if (Array.isArray(project.downloads) && project.downloads.length > 0) {
+          const dlRow = document.createElement("div");
+          dlRow.className = "downloads-row";
+          project.downloads.forEach(function (dl) {
+            if (!dl || !dl.url) return;
+            const chip = document.createElement("a");
+            chip.className = "download-chip";
+            chip.href = dl.url;
+            chip.target = "_blank";
+            chip.rel = "noopener noreferrer";
+            const lbl = document.createElement("span");
+            lbl.textContent = dl.label;
+            chip.appendChild(lbl);
+            if (dl.size) {
+              const sz = document.createElement("span");
+              sz.className = "download-chip-size";
+              sz.textContent = "· " + dl.size;
+              chip.appendChild(sz);
+            }
+            dlRow.appendChild(chip);
+          });
+          body.appendChild(dlRow);
+        }
+
         const actions = document.createElement("div");
         actions.className = "card-actions";
 
@@ -288,7 +353,7 @@
           const hasBinaryRelease = project.release_url.indexOf("/releases/") !== -1;
           actions.appendChild(
             createActionLink(
-              hasBinaryRelease ? "Download Release" : "Open Project",
+              hasBinaryRelease ? "Release Notes (" + formatVersion(project.latest_version) + ")" : "Open Project",
               project.release_url,
               Boolean(project.featured || hasBinaryRelease)
             )
@@ -300,7 +365,14 @@
         }
 
         if (project.repo_url && project.repo_url !== project.release_url) {
-          actions.appendChild(createActionLink("Repository", project.repo_url, false));
+          actions.appendChild(createActionLink("All Releases", project.repo_url, false));
+        }
+
+        if (actions.children.length === 0) {
+          const muted = document.createElement("span");
+          muted.className = "btn btn--muted";
+          muted.textContent = project.visibility_note || "Private repository";
+          actions.appendChild(muted);
         }
 
         card.appendChild(body);
@@ -347,6 +419,98 @@
         projectsGrid.replaceChildren(banner);
       }
 
+      function renderGrid() {
+        const visible = allProjects.filter(function (p) {
+          return activeFilter === "all" || p.kind === activeFilter;
+        });
+        const cards = visible.map(renderProjectCard);
+        projectsGrid.replaceChildren.apply(projectsGrid, cards);
+
+        allProjects.forEach(function (p) {
+          const el = document.getElementById("telemetry-ver-" + p.id);
+          if (el) {
+            el.textContent = formatVersion(p.latest_version);
+          }
+        });
+
+        const featured =
+          allProjects.find(function (p) { return p.featured; }) || allProjects[0];
+        if (featured && heroCtaEl && featured.release_url) {
+          heroCtaEl.href = featured.release_url;
+        }
+        if (featured && heroLabelEl) {
+          heroLabelEl.textContent = "Download " + featured.name + " " + formatVersion(featured.latest_version);
+        }
+      }
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeFilter = btn.getAttribute("data-filter") || "all";
+          filterButtons.forEach(function (b) {
+            b.setAttribute("aria-pressed", String(b === btn));
+          });
+          renderGrid();
+        });
+      });
+
+      function syncLiveGitHubReleases() {
+        const host = window.location.hostname;
+        if (!host || host === "127.0.0.1" || host === "localhost") {
+          return;
+        }
+        allProjects.forEach(function (project) {
+          if (!project.github_release_repo) return;
+          const cacheKey = "lagxt_rel_" + project.github_release_repo;
+          try {
+            const cachedRaw = sessionStorage.getItem(cacheKey);
+            if (cachedRaw) {
+              const cached = JSON.parse(cachedRaw);
+              if (cached && Date.now() - cached.ts < 600000 && cached.tag) {
+                project.latest_version = cached.tag.replace(/^v/i, "");
+                if (cached.url) project.release_url = cached.url;
+                if (cached.published_at) project.updated_at = cached.published_at;
+                renderGrid();
+                return;
+              }
+            }
+          } catch (_e) {}
+
+          fetch("https://api.github.com/repos/" + project.github_release_repo + "/releases/latest", {
+            headers: { Accept: "application/vnd.github+json" }
+          })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (rel) {
+              if (!rel || !rel.tag_name) return;
+              project.latest_version = String(rel.tag_name).replace(/^v/i, "");
+              if (rel.html_url) project.release_url = rel.html_url;
+              if (rel.published_at) project.updated_at = rel.published_at;
+              if (Array.isArray(rel.assets) && rel.assets.length > 0 && Array.isArray(project.downloads)) {
+                const updatedDl = [];
+                rel.assets.forEach(function (a) {
+                  if (!a || !a.browser_download_url) return;
+                  const n = String(a.name || "");
+                  const mb = a.size ? Math.round(a.size / 1048576) + " MB" : "";
+                  if (/windows.*\.zip$/i.test(n)) updatedDl.push({ label: "Windows (.zip)", size: mb, url: a.browser_download_url });
+                  else if (/linux.*\.tar\.gz$/i.test(n)) updatedDl.push({ label: "Linux (.tar.gz)", size: mb, url: a.browser_download_url });
+                  else if (/\.exe$/i.test(n)) updatedDl.push({ label: "Windows (.exe)", size: mb, url: a.browser_download_url });
+                });
+                if (updatedDl.length > 0) project.downloads = updatedDl;
+              }
+              try {
+                sessionStorage.setItem(cacheKey, JSON.stringify({
+                  ts: Date.now(),
+                  tag: rel.tag_name,
+                  url: rel.html_url,
+                  published_at: rel.published_at
+                }));
+              } catch (_e) {}
+              if (panelSyncEl) panelSyncEl.textContent = "GitHub Synced";
+              renderGrid();
+            })
+            .catch(function () {});
+        });
+      }
+
       fetch("./projects.json", { cache: "no-cache" })
         .then(function (response) {
           if (!response.ok) {
@@ -361,23 +525,12 @@
             return;
           }
 
-          const cards = projects.map(renderProjectCard);
-          projectsGrid.replaceChildren.apply(projectsGrid, cards);
+          allProjects = projects;
+          renderGrid();
+          syncLiveGitHubReleases();
 
-          const featured =
-            projects.find(function (p) { return p.featured; }) || projects[0];
-          if (featured && flagshipEl) {
-            const ver = featured.latest_version ? " v" + featured.latest_version : "";
-            flagshipEl.textContent = featured.name + ver;
-            if (heroCtaEl && featured.release_url) {
-              heroCtaEl.href = featured.release_url;
-            }
-          }
-          if (countEl) {
-            countEl.textContent = projects.length + " tracked";
-          }
-          if (updatedEl && data.updated_at) {
-            updatedEl.textContent = String(data.updated_at).slice(0, 10);
+          if (syncNoteEl && data.updated_at) {
+            syncNoteEl.textContent = "Synced · " + String(data.updated_at).slice(0, 10);
           }
 
           const support = data.support || {};
