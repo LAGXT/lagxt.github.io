@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LAGXT Virtual Studio — Indie Games &amp; Self-Hosted Tools</title>
-  <meta name="description" content="Official release hub for LAGXT Virtual Studio: BACK TO ZERO, Gerçekçi Sürüş, IssizBot, and LagOS.">
+  <meta name="description" content="Official release hub for LAGXT Virtual Studio: FNAF 10: Sub-Level 4, BACK TO ZERO, Gerçekçi Sürüş, IssizBot, and LagOS.">
   <meta name="theme-color" content="#0b0d10">
   <link rel="stylesheet" href="./styles.css">
 </head>
@@ -35,20 +35,20 @@
       <div class="hero-copy">
         <span class="eyebrow">
           <span class="eyebrow-dot" aria-hidden="true"></span>
-          <span>Level 0 Dispatch</span>
+          <span>Sub-Level 4 Dispatch</span>
         </span>
         <h1 id="studio-title">Indie horror builds, driving physics, and studio automation.</h1>
         <p class="hero-lead">
           Official download hub for LAGXT Virtual Studio. Grab playable Windows and Linux builds directly from GitHub Releases, verify exact build versions, and follow ongoing devlogs.
         </p>
         <div class="hero-actions">
-          <a class="btn btn--primary" id="hero-primary-cta" href="https://github.com/LAGXT/back-to-zero-yayin/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer">
+          <a class="btn btn--primary" id="hero-primary-cta" href="https://github.com/LAGXT/fnaf10-sublevel4-yayin/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 3v12"></path>
               <path d="m7 11 5 5 5-5"></path>
               <path d="M5 21h14"></path>
             </svg>
-            <span id="hero-primary-label">Download BACK TO ZERO v0.1.0</span>
+            <span id="hero-primary-label">Download FNAF 10: Sub-Level 4 v0.1.0</span>
           </a>
           <a class="btn" href="https://github.com/LAGXT" target="_blank" rel="noopener noreferrer">
             <span>GitHub Profile</span>
@@ -65,13 +65,17 @@
           </span>
         </div>
         <div class="hero-preview">
-          <img src="./assets/back-to-zero-cover.jpg" alt="BACK TO ZERO Level 0 in-game screenshot" loading="eager">
+          <img id="hero-preview-img" src="./assets/fnaf10-sublevel4-cover.jpg" alt="FNAF 10: Sub-Level 4 M.X.E.S. Containment Booth in-game screenshot" loading="eager">
           <div class="hero-preview-caption">
-            <span>BACK TO ZERO</span>
-            <span>In-Game · Godot 4.7</span>
+            <span id="hero-preview-title">FNAF 10: SUB-LEVEL 4</span>
+            <span id="hero-preview-meta">In-Game · Godot 4.7</span>
           </div>
         </div>
         <dl class="telemetry-list" id="telemetry-versions">
+          <div class="telemetry-row">
+            <dt>FNAF 10: Sub-Level 4</dt>
+            <dd class="telemetry-ver" id="telemetry-ver-fnaf10-sublevel4">v0.1.0</dd>
+          </div>
           <div class="telemetry-row">
             <dt>BACK TO ZERO</dt>
             <dd class="telemetry-ver" id="telemetry-ver-back-to-zero">v0.1.0</dd>
@@ -101,7 +105,7 @@
             <button type="button" class="filter-pill" data-filter="game" aria-pressed="false">Games</button>
             <button type="button" class="filter-pill" data-filter="tool" aria-pressed="false">Tools</button>
           </div>
-          <p class="section-note" id="section-sync-note">Synced · 2026-12-17</p>
+          <p class="section-note" id="section-sync-note">Synced · 2026-12-18</p>
         </div>
       </div>
 
@@ -112,6 +116,16 @@
 
       <noscript>
         <div class="projects-grid" style="margin-top: 1rem;">
+          <article class="project-card project-card--featured">
+            <div>
+              <div class="card-category">3D Office Survival Horror</div>
+              <h3 class="card-title">FNAF 10: Sub-Level 4 (v0.1.0)</h3>
+              <p class="card-desc">Canon-faithful walkable 3D M.X.E.S. Containment Booth horror built in Godot 4.7 for Windows and Linux.</p>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn--primary" href="https://github.com/LAGXT/fnaf10-sublevel4-yayin/releases/tag/v0.1.0">GitHub Release</a>
+            </div>
+          </article>
           <article class="project-card project-card--featured">
             <div>
               <div class="card-category">Co-op Survival Horror</div>
@@ -192,6 +206,8 @@
       const supportGrid = document.getElementById("support-grid");
       const heroCtaEl = document.getElementById("hero-primary-cta");
       const heroLabelEl = document.getElementById("hero-primary-label");
+      const heroPreviewImgEl = document.getElementById("hero-preview-img");
+      const heroPreviewTitleEl = document.getElementById("hero-preview-title");
       const syncNoteEl = document.getElementById("section-sync-note");
       const panelSyncEl = document.getElementById("panel-sync-label");
       const filterButtons = Array.prototype.slice.call(document.querySelectorAll(".filter-pill"));
@@ -253,6 +269,17 @@
 
         const body = document.createElement("div");
         body.className = "card-body";
+
+        if (project.cover_image) {
+          const coverWrap = document.createElement("div");
+          coverWrap.className = "card-cover";
+          const img = document.createElement("img");
+          img.src = project.cover_image;
+          img.alt = project.name + " in-game screenshot";
+          img.loading = "lazy";
+          coverWrap.appendChild(img);
+          body.appendChild(coverWrap);
+        }
 
         const top = document.createElement("div");
         top.className = "card-top";
@@ -440,6 +467,13 @@
         }
         if (featured && heroLabelEl) {
           heroLabelEl.textContent = "Download " + featured.name + " " + formatVersion(featured.latest_version);
+        }
+        if (featured && featured.cover_image && heroPreviewImgEl) {
+          heroPreviewImgEl.src = featured.cover_image;
+          heroPreviewImgEl.alt = featured.name + " in-game screenshot";
+        }
+        if (featured && heroPreviewTitleEl) {
+          heroPreviewTitleEl.textContent = featured.name;
         }
       }
 
