@@ -5,37 +5,37 @@
     "github_org_url": "https://github.com/LAGXT",
     "showcase_url": "https://lagxt.github.io"
   },
-  "updated_at": "2026-12-18T23:25:00+03:00",
+  "updated_at": "2026-12-19T03:25:00+03:00",
   "projects": [
     {
-      "id": "fnaf10-sublevel4",
-      "name": "FNAF 10: Sub-Level 4",
+      "id": "below-the-ruin",
+      "name": "BELOW THE RUIN",
       "kind": "game",
-      "category": "3D Office Survival Horror",
+      "category": "Real-Time 3D Survival Horror",
       "status": "Playable Release",
       "engine": "Godot 4.7 (Forward+)",
       "platforms": ["Windows", "Linux"],
-      "description": "Canon-faithful walkable first-person 3D survival horror set inside the flooded Sub-Level 4 M.X.E.S. Containment Booth. Patrol deep 3D corridors, spot 4.1 kHz oscilloscope harmonics to jam The Mimic's Turkish radio voice spoofs, manage thermal door breakers, and survive 5 nights with 2 canon endings.",
-      "latest_version": "0.1.0",
-      "github_release_repo": "LAGXT/fnaf10-sublevel4-yayin",
-      "release_url": "https://github.com/LAGXT/fnaf10-sublevel4-yayin/releases/tag/v0.1.0",
-      "repo_url": "https://github.com/LAGXT/fnaf10-sublevel4-yayin",
+      "description": "Real-time walkable first-person 3D survival horror inside The Cradle (Sub-Level 4). Navigate a 5-room subterranean complex with tactile Faz-Wrench stations, 6-camera tactical CCTV, 4.1 kHz radio spoof jamming, zero-teleport patrolling threats with stealth evasion, 18 discoverable archive logs, and 2 canon endings.",
+      "latest_version": "1.0.0",
+      "github_release_repo": "LAGXT/below-the-ruin-yayin",
+      "release_url": "https://github.com/LAGXT/below-the-ruin-yayin/releases/tag/v1.0.0",
+      "repo_url": "https://github.com/LAGXT/below-the-ruin-yayin",
       "itch_url": null,
-      "cover_image": "./assets/fnaf10-sublevel4-cover.jpg",
+      "cover_image": "./assets/below-the-ruin-cover.jpg",
       "downloads": [
         {
           "label": "Windows (.zip)",
-          "size": "300 MB",
-          "url": "https://github.com/LAGXT/fnaf10-sublevel4-yayin/releases/download/v0.1.0/FNAF10-SubLevel4-v0.1.0-Windows.zip"
+          "size": "472 MB",
+          "url": "https://github.com/LAGXT/below-the-ruin-yayin/releases/download/v1.0.0/BELOW-THE-RUIN-v1.0.0-Windows.zip"
         },
         {
           "label": "Linux (.tar.gz)",
-          "size": "295 MB",
-          "url": "https://github.com/LAGXT/fnaf10-sublevel4-yayin/releases/download/v0.1.0/FNAF10-SubLevel4-v0.1.0-Linux.tar.gz"
+          "size": "470 MB",
+          "url": "https://github.com/LAGXT/below-the-ruin-yayin/releases/download/v1.0.0/BELOW-THE-RUIN-v1.0.0-Linux.tar.gz"
         }
       ],
       "featured": true,
-      "updated_at": "2026-12-18T20:23:14+00:00"
+      "updated_at": "2026-12-19T00:25:00+00:00"
     },
     {
       "id": "back-to-zero",
@@ -129,7 +129,7 @@
   "support": {
     "github": {
       "label": "GitHub (@LAGXT)",
-      "description": "Follow releases, inspect public mirrors (including FNAF 10: Sub-Level 4, BACK TO ZERO & Gerçekçi Sürüş), and track ongoing devlogs.",
+      "description": "Follow releases, inspect public mirrors (including BELOW THE RUIN, BACK TO ZERO & Gerçekçi Sürüş), and track ongoing devlogs.",
       "url": "https://github.com/LAGXT",
       "enabled": true
     },
